@@ -1,0 +1,71 @@
+## --- Rider / JetBrains ---
+.idea/
+*.sln.iml
+*.DotSettings.user
+.idea/**/workspace.xml
+.idea/**/tasks.xml
+.idea/**/usage.statistics.xml
+.idea/**/dictionaries
+.idea/**/shelf/
+.idea/httpRequests/
+
+## --- Visual Studio / .NET ---
+bin/
+obj/
+[Bb]uild/
+[Ll]og/
+[Tt]emp/
+[Tt]est[Rr]esult*/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+
+## --- ASP.NET runtime stuff ---
+wwwroot/lib/
+wwwroot/node_modules/
+node_modules/
+npm-debug.log
+yarn-error.log
+dist/
+bundle/
+.DS_Store
+
+## --- Entity Framework ---
+*.db
+*.mdf
+*.ldf
+*.sqlite
+*.sqlite3
+
+## --- Configuration / secrets ---
+appsettings.Development.json
+appsettings.Local.json
+appsettings.*.json.user
+secrets.json
+.env
+.env.*
+
+## --- OS / Misc ---
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.log
+*.tmp
+
+## --- Rider generated files ---
+.idea/
+*.sln.iml
+*.DotSettings.user
+*.userprefs
+
+## --- Publish outputs ---
+/publish/
+/artifacts/
+/out/
+
+## --- Optional: if using Docker ---
+/docker-compose.override.yml
+*.dockerfile.user
