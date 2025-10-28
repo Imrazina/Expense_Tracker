@@ -1,10 +1,9 @@
-````markdown
 #  Expense Tracker
 
 A modern, dark-themed web application built with ASP.NET Core MVC, Entity Framework Core, and PostgreSQL, designed to help users manage and visualize their personal expenses.
 
 The project features a dynamic Expense Dashboard with charts, filtering, and detailed statistics.
-````
+
 ---
 
 ##  Features
