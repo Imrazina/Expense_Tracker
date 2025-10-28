@@ -1,0 +1,96 @@
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@model IEnumerable<ExpenseTracker.Models.Expense>
+@{
+    ViewData["Title"] = "All Expenses";
+    var categories = ViewBag.Categories;
+}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="~/css/all.css" rel="stylesheet" asp-append-version="true" />
+
+<div class="container py-5">
+
+    <!-- Back Link -->
+    <a href="/Expenses" class="back-link">← Back to Dashboard</a>
+
+    <!-- Header -->
+    <div class="header-section">
+        <h1>All Expenses</h1>
+    </div>
+
+    <!-- Filter Form -->
+    <form method="get" class="filter-form">
+        <div class="row g-3">
+            <div class="col-md-3">
+                <label class="form-label">Category</label>
+                <select name="categoryId" class="form-select">
+                    <option value="">All Categories</option>
+                    @foreach (var cat in categories)
+                    {
+                        <option value="@cat.Id">@cat.Name</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">From</label>
+                <input type="date" name="dateFrom" class="form-control" />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">To</label>
+                <input type="date" name="dateTo" class="form-control" />
+            </div>
+            <div class="col-md-2 d-flex align-items-end gap-2">
+                <button type="submit" class="btn btn-primary w-100">Filter</button>
+                <a href="/Expenses/All" class="btn btn-secondary w-100">Reset</a>
+            </div>
+        </div>
+    </form>
+
+    <!-- Expenses Table -->
+    @if (Model.Any())
+    {
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Amount</th>
+                        <th>Category</th>
+                        <th>Description</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var expense in Model)
+                    {
+                        <tr>
+                            <td>@expense.Date.ToString("yyyy-MM-dd")</td>
+                            <td><strong>@expense.Amount.ToString("F2")</strong></td>
+                            <td>@expense.Category?.Name</td>
+                            <td>@expense.Description</td>
+                            <td class="d-flex justify-content-center gap-2">
+                                <a href="/Expenses/Edit/@expense.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                                <a href="/Expenses/Delete/@expense.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <th colspan="1">Total:</th>
+                        <th>@ViewBag.TotalAmount</th>
+                        <th colspan="3"></th>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="empty-state">
+            <div class="empty-state-icon">📭</div>
+            <h5>No expenses found</h5>
+            <p>Start by adding your first expense!</p>
+        </div>
+    }
+</div>

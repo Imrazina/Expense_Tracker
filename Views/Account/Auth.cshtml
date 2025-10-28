@@ -1,0 +1,97 @@
+@model dynamic
+@{
+    var activeForm = ViewBag.ActiveForm as string ?? "login";
+    var loginError = ViewBag.LoginError as string;
+    var registerError = ViewBag.RegisterError as string;
+}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="~/css/register.css" rel="stylesheet">
+
+<div class="auth-container">
+    <a href="/" class="back-link">← Back to Home</a>
+
+    <div class="auth-wrapper">
+        <div class="auth-content">
+            <h1>ExpenseTracker</h1>
+            <p>Take control of your finances and track every expense effortlessly</p>
+        </div>
+
+        <div class="form-container">
+            <div class="form-toggle">
+                <button type="button" class="toggle-btn @(activeForm=="login" ? "active" : "")" onclick="switchForm('login')">Login</button>
+                <button type="button" class="toggle-btn @(activeForm=="register" ? "active" : "")" onclick="switchForm('register')">Register</button>
+            </div>
+
+            <!-- Login -->
+            <form id="loginForm" class="form-section @(activeForm=="login" ? "active" : "")" asp-action="Login" asp-controller="Account" method="post" novalidate>
+                @if (!string.IsNullOrEmpty(loginError))
+                {
+                    <div class="validation-summary show">@loginError</div>
+                }
+
+                <div class="form-group">
+                    <label>Email</label>
+                    <input class="form-input" type="email" name="email" required />
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input class="form-input" type="password" name="password" required />
+                </div>
+
+                <button type="submit" class="submit-btn">Login</button>
+            </form>
+
+            <!-- Register -->
+            <form id="registerForm" class="form-section @(activeForm=="register" ? "active" : "")" asp-action="Register" asp-controller="Account" method="post" novalidate>
+                @if (!string.IsNullOrEmpty(registerError))
+                {
+                    <div class="validation-summary show">@registerError</div>
+                }
+
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input class="form-input" type="text" name="name" required />
+                </div>
+
+                <div class="form-group">
+                    <label>Email</label>
+                    <input class="form-input" type="email" name="email" required />
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input class="form-input" type="password" name="password" required />
+                </div>
+
+                <button type="submit" class="submit-btn">Create Account</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    function switchForm(formType) {
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const buttons = document.querySelectorAll('.toggle-btn');
+
+        if (formType === 'login') {
+            loginForm.classList.add('active');
+            registerForm.classList.remove('active');
+            buttons[0].classList.add('active');
+            buttons[1].classList.remove('active');
+        } else {
+            registerForm.classList.add('active');
+            loginForm.classList.remove('active');
+            buttons[0].classList.remove('active');
+            buttons[1].classList.add('active');
+        }
+    }
+
+    window.addEventListener('load', function() {
+        const activeForm = "@activeForm";
+        switchForm(activeForm);
+    });
+</script>

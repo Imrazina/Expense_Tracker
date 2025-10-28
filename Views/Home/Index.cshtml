@@ -1,0 +1,50 @@
+﻿@{
+    ViewData["Title"] = "Welcome to ExpenseTracker";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="~/css/index.css" rel="stylesheet" asp-append-version="true" />
+</head>
+<body>
+<div class="animated-bg">
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+    <div class="blob blob3"></div>
+</div>
+
+<div class="main-container">
+    <div class="hero-section">
+        <h1>ExpenseTracker</h1>
+        <p class="subtitle">Keep track of your expenses easily and take control of your finances</p>
+
+        <div class="hero-buttons">
+            <a href="/Account/Auth" class="btn-auth btn-login">Register / Login</a>
+        </div>
+    </div>
+
+    <div class="features">
+        <div class="feature-card">
+            <div class="feature-icon"></div>
+            <h3>Track Expenses</h3>
+            <p>Monitor all your spending in one place with detailed categorization</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon"></div>
+            <h3>Visual Analytics</h3>
+            <p>See your spending patterns with beautiful charts and graphs</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon"></div>
+            <h3>Budget Control</h3>
+            <p>Set budgets and stay on top of your financial goals</p>
+        </div>
+    </div>
+</div>
+</body>
+</html>
