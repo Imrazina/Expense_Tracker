@@ -106,14 +106,14 @@ namespace ExpenseTracker.Controllers
         }
 
         // POST: Expenses/Edit/5
-        [RequireLogin]
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [RequireLogin]
         public async Task<IActionResult> Edit(int id, Expense expense)
         {
             var currentUserId = HttpContext.Session.GetInt32("UserId");
             if (!currentUserId.HasValue || expense.UserId != currentUserId.Value)
-                return Forbid();
+                return RedirectToAction("Auth", "Account", new { form = "login" }); 
 
             if (id != expense.Id) return NotFound();
 

@@ -16,6 +16,7 @@
         <form asp-action="Edit" method="post">
             @Html.AntiForgeryToken()
             <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="UserId" />
 
             <div class="form-group">
                 <label asp-for="Description" class="form-label">Description</label>
